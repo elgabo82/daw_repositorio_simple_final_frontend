@@ -1,0 +1,55 @@
+.contenedor {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 24px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+h1 {
+  color: #1f2937;
+}
+
+
+.layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.encabezado {
+  margin-bottom: 20px;
+}
+
+.encabezado h1 {
+  margin: 0 0 8px 0;
+}
+
+.encabezado p {
+  margin: 0;
+  color: #555;
+}
+
+.menu {
+  display: flex;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.menu a {
+  text-decoration: none;
+  padding: 10px 14px;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  color: #222;
+  background: #f7f7f7;
+}
+
+.menu a.activo {
+  font-weight: bold;
+  border-color: #444;
+}
+
+.contenido {
+  margin-top: 20px;
+}

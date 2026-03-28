@@ -1,0 +1,11 @@
+*.pem
+*.crt
+*.key
+.vscode*
+node_modules
+.env
+<<<<<<< HEAD
+.angular/*
+=======
+>>>>>>> 82a0899 (Modificaciones a los modelos y rutas)
+package-lock.json

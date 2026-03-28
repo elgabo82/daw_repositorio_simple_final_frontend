@@ -1,0 +1,85 @@
+<section class="contenedor">
+  <div class="panel">
+    <h2>{{ modoEdicion ? 'Editar nota' : 'Registrar nota' }}</h2>
+
+    <div class="mensajes" *ngIf="mensaje || error">
+      <p class="ok" *ngIf="mensaje">{{ mensaje }}</p>
+      <p class="error" *ngIf="error">{{ error }}</p>
+    </div>
+
+    <form (ngSubmit)="guardarNota()" class="formulario">
+      <div class="fila">
+        <label for="asignatura">Asignatura</label>
+        <input id="asignatura" name="asignatura" [(ngModel)]="form.asignatura" required />
+      </div>
+
+      <div class="fila">
+        <label for="descripcion">Descripción</label>
+        <input id="descripcion" name="descripcion" [(ngModel)]="form.descripcion" />
+      </div>
+
+      <div class="fila">
+        <label for="nota">Nota</label>
+        <input id="nota" name="nota" type="number" step="0.01" min="0" max="100" [(ngModel)]="form.nota" required />
+      </div>
+
+      <div class="fila">
+        <label for="periodo">Periodo</label>
+        <input id="periodo" name="periodo" [(ngModel)]="form.periodo" />
+      </div>
+
+      <div class="fila">
+        <label for="estudianteId">Estudiante</label>
+        <select id="estudianteId" name="estudianteId" [(ngModel)]="form.estudianteId" required>
+          <option [ngValue]="null">Seleccione un estudiante</option>
+          <option *ngFor="let estudiante of estudiantes" [ngValue]="estudiante.id">
+            {{ estudiante.nombres }} {{ estudiante.apellidos }} - {{ estudiante.cedula }}
+          </option>
+        </select>
+      </div>
+
+      <div class="acciones">
+        <button type="submit">{{ modoEdicion ? 'Actualizar' : 'Guardar' }}</button>
+        <button type="button" *ngIf="modoEdicion" (click)="cancelarEdicion()">Cancelar</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="panel">
+    <h2>Listado de notas</h2>
+
+    <p *ngIf="cargando">Cargando notas...</p>
+
+    <table *ngIf="!cargando && notas.length > 0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Asignatura</th>
+          <th>Descripción</th>
+          <th>Nota</th>
+          <th>Periodo</th>
+          <th>Estudiante</th>
+          <th>Cédula</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let nota of notas">
+          <td>{{ nota.id }}</td>
+          <td>{{ nota.asignatura }}</td>
+          <td>{{ nota.descripcion }}</td>
+          <td>{{ nota.nota }}</td>
+          <td>{{ nota.periodo }}</td>
+          <td>{{ nota.estudiante?.nombres }} {{ nota.estudiante?.apellidos }}</td>
+          <td>{{ nota.estudiante?.cedula }}</td>
+          <td class="acciones-tabla">
+            <button type="button" (click)="editarNota(nota)">Editar</button>
+            <button type="button" (click)="eliminarNota(nota)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p *ngIf="!cargando && notas.length === 0">No hay notas registradas.</p>
+  </div>
+</section>

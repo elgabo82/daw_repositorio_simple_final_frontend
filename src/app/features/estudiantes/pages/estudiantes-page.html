@@ -1,0 +1,94 @@
+<section class="contenedor">
+  <div class="panel">
+    <h2>{{ modoEdicion ? 'Editar estudiante' : 'Registrar estudiante' }}</h2>
+
+    <div class="mensajes" *ngIf="mensaje || error">
+      <p class="ok" *ngIf="mensaje">{{ mensaje }}</p>
+      <p class="error" *ngIf="error">{{ error }}</p>
+    </div>
+
+    <form (ngSubmit)="guardarEstudiante()" class="formulario">
+      <div class="fila">
+        <label for="cedula">Cédula</label>
+        <input id="cedula" name="cedula" [(ngModel)]="form.cedula" required />
+      </div>
+
+      <div class="fila">
+        <label for="nombres">Nombres</label>
+        <input id="nombres" name="nombres" [(ngModel)]="form.nombres" required />
+      </div>
+
+      <div class="fila">
+        <label for="apellidos">Apellidos</label>
+        <input id="apellidos" name="apellidos" [(ngModel)]="form.apellidos" required />
+      </div>
+
+      <div class="fila">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" [(ngModel)]="form.email" required />
+      </div>
+
+      <div class="fila">
+        <label for="carrera">Carrera</label>
+        <input id="carrera" name="carrera" [(ngModel)]="form.carrera" />
+      </div>
+
+      <div class="fila">
+        <label for="semestre">Semestre</label>
+        <input id="semestre" name="semestre" type="number" [(ngModel)]="form.semestre" min="1" />
+      </div>
+
+      <div class="fila fila-check">
+        <label>
+          <input type="checkbox" name="activo" [(ngModel)]="form.activo" />
+          Activo
+        </label>
+      </div>
+
+      <div class="acciones">
+        <button type="submit">{{ modoEdicion ? 'Actualizar' : 'Guardar' }}</button>
+        <button type="button" *ngIf="modoEdicion" (click)="cancelarEdicion()">Cancelar</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="panel">
+    <h2>Listado de estudiantes</h2>
+
+    <p *ngIf="cargando">Cargando estudiantes...</p>
+
+    <table *ngIf="!cargando && estudiantes.length > 0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Cédula</th>
+          <th>Nombres</th>
+          <th>Apellidos</th>
+          <th>Email</th>
+          <th>Carrera</th>
+          <th>Semestre</th>
+          <th>Activo</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let estudiante of estudiantes">
+          <td>{{ estudiante.id }}</td>
+          <td>{{ estudiante.cedula }}</td>
+          <td>{{ estudiante.nombres }}</td>
+          <td>{{ estudiante.apellidos }}</td>
+          <td>{{ estudiante.email }}</td>
+          <td>{{ estudiante.carrera }}</td>
+          <td>{{ estudiante.semestre }}</td>
+          <td>{{ estudiante.activo ? 'Sí' : 'No' }}</td>
+          <td class="acciones-tabla">
+            <button type="button" (click)="editarEstudiante(estudiante)">Editar</button>
+            <button type="button" (click)="eliminarEstudiante(estudiante)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p *ngIf="!cargando && estudiantes.length === 0">No hay estudiantes registrados.</p>
+  </div>
+</section>
